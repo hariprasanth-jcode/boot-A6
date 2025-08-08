@@ -1,7 +1,10 @@
 package com.springbootdemo;
 
+import java.util.HashMap;
 import java.util.List;
+import java.util.Map;
 
+import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestParam;
@@ -43,6 +46,23 @@ public class DemoController {
 		System.out.println(m.getApp());
 		
 		return m.getBrand();
+	}
+	
+	
+	@GetMapping("/getemp")
+	public Employee getEmployee() {
+		Employee e=new Employee();
+		e.setId(1);
+		e.setName("Miller");
+		e.setSalary(20000);
+		e.setProject(List.of("HMS","CRM","Insurance"));
+		Map<String,String> m=new HashMap();
+		m.put("1","Java");
+		m.put("2", "SpringBoot");
+		m.put("3", "Git");
+		m.put("4", "Hibernate-Jpa");
+		e.setSkills(m);
+		return e;
 	}
 	
 	
